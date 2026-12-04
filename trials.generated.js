@@ -51,13 +51,6 @@ const TRIALS = {
           "nct": "NCT05850234",
           "schema": "Phase 1b/2 \u2014 dual-target BCMA/CD19 CAR-T (AZD0120)",
           "status": "OPEN"
-        },
-        {
-          "stage": "RRMM",
-          "name": "MeziKd",
-          "nct": "NCT06994117",
-          "schema": "Mezigdomide with carfilzomib/dex \u2014 intermediate-size expanded access protocol",
-          "status": "OPEN"
         }
       ]
     },
