@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Jorge Monge, M.D.</title>
   <meta name="description" content="Talks and educational materials on multiple myeloma and plasma cell disorders." />
   <link rel="stylesheet" href="styles.css" />
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1827582844276985"
-     crossorigin="anonymous"></script>
 </head>
 <body>
   <header>
@@ -18,11 +18,13 @@
     <p class="cta-line"><a class="external-link header-cta" href="https://medschool.cuanschutz.edu/hematology/all-hematology-clinical-trials/multiple-myeloma-trials" target="_blank" rel="noopener noreferrer">Ask me about clinical trials! &#8599;</a></p>
   </header>
   <main>
-    <h2 class="section-title">Clinical Trials at University of Colorado</h2>
+    <h2 class="section-title">Clinical Trials</h2>
     <p class="section-note">
-      Myeloma and AL amyloidosis studies at our site, ordered by disease stage.
-      Ask about any of these by name or number &mdash; eligibility is narrow, and
-      screening is the only way to know what you qualify for.
+      Myeloma and AL amyloidosis studies, ordered by disease stage. Trials marked
+      OPEN are enrolling at the University of Colorado; the others are trials of
+      interest to our program. Ask about any of these by name or number &mdash;
+      eligibility is narrow, and screening is the only way to know what you
+      qualify for.
     </p>
     <div id="trials-list"></div>
     <p class="trials-verified" id="trials-verified"></p>
@@ -35,6 +37,5 @@
   </footer>
   <script src="trials.generated.js"></script>
   <script src="app.js"></script>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>

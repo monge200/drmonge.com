@@ -96,12 +96,12 @@ const TALKS = [
 const CT_BASE = "https://clinicaltrials.gov/study/";
 
 function trialRow(row, accentClass) {
-  const open = row.status !== "Clinical Trial of Interest";
+  // Every row is styled the same; the status text carries the meaning.
   const el = document.createElement("div");
-  el.className = "trial" + (open ? " is-open" : " is-interest");
+  el.className = "trial";
 
   const stage = document.createElement("span");
-  stage.className = "trial-stage " + (open ? accentClass : "stage-muted");
+  stage.className = "trial-stage " + accentClass;
   stage.textContent = row.stage;
 
   const name = document.createElement("span");
@@ -122,7 +122,8 @@ function trialRow(row, accentClass) {
   schema.textContent = row.schema;
 
   const status = document.createElement("span");
-  status.className = "trial-status" + (open ? "" : " status-muted");
+  // Short codes like "OPEN" render as a small-caps tag; longer labels wrap.
+  status.className = "trial-status" + (row.status.length > 12 ? " status-text" : "");
   status.textContent = row.status;
 
   [stage, name, nct, schema, status].forEach((n) => el.appendChild(n));
@@ -212,4 +213,8 @@ function render() {
   TALKS.forEach((talk, i) => list.appendChild(renderTalk(talk, i)));
 }
 
-document.addEventListener("DOMContentLoaded", render);
+document.addEventListener("DOMContentLoaded", () => {
+  render();
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+});
